@@ -14,17 +14,20 @@
     "lint:rust": "cargo clippy --workspace --all-targets -- -D warnings && cargo fmt --all --check"
   },
   "devDependencies": {
-    "avi12-lint": "github:avi12/lint-config#v0.11.0&path:/packages/avi12-lint",
+    "@ast-grep/cli": "^0.44.0",
+    "lint-config": "github:avi12/lint-config#v0.12.0",
     "oxfmt": "^0.78.0",
-    "oxfmt-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/oxfmt-config",
-    "rust-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/rust-config"
+    "oxlint": "1.90.0",
+    "postcss-html": "^1.8.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-ccb": "^3.32.0"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.18.0",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": [
+    "@microsoft/dynwinrt",
+    "@ast-grep/cli"
+  ],
+  "workspaces": [
+    "apps/*"
+  ]
 }

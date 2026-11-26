@@ -37,12 +37,15 @@ jobs:
         with:
           node-version: 26
 
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
       - name: Build the setup guide (winui-svelte, Node single executable)
         shell: pwsh
         run: |
-          corepack enable
-          pnpm install --frozen-lockfile
-          pnpm --dir apps/guide build
+          bun install --frozen-lockfile
+          bun run --cwd apps/guide build
           Compress-Archive -Path target/guide/* -DestinationPath target/touch-dolphin.zip
 
       - name: Attach to the release

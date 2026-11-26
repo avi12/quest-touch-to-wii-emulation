@@ -13,7 +13,7 @@ Bridge that lets Meta Quest Touch controllers act as Dolphin Wii Remotes. Read `
 - `scripts/start.ps1`, `stop.ps1`: run both bridges; PID file based.
 - `touch_dsu.exe` without `BRIDGE_HAND` = launcher (`launcher.rs`): self-update (`update/`, release builds only: `TOUCH_DSU_RELEASE=1` at compile time; `BRIDGE_NO_UPDATE=1` opts out), then both bridges as children. With `BRIDGE_HAND` set = one bridge (what `start.ps1` runs).
 - Releases: `.github/workflows/release.yml` builds and attaches the exe when a `vX.Y.Z` release is published; the tag must match `Cargo.toml`'s version.
-- `apps/guide`: the app (Touch Dolphin.exe; setup steps, runs the bridges, tray while playing), native WinUI app on winui-svelte (npm). `pnpm --dir apps/guide dev` runs it from source with hot reload (don't restart it after edits); `build` writes `target/guide` (Node single-executable `Touch Dolphin.exe` + buildApp output + touch_dsu.exe + config + `assets/`), zipped by the release workflow. `src/steps/` one file per step, `src/components/`, `src/lib/{app,bridges,dolphin,system}`. Animations are CSS (`@keyframes`, `transition`) with a `prefers-reduced-motion` fallback. `main.ts` must not use top-level await (the single-exe stub `require()`s it). Controller diagrams: `python -I apps/guide/tools/draw_controllers.py` (Pillow) traces the product photos in `tools/photos/` (gitignored: Meta's and Nintendo's, not ours to redistribute) into `assets/controllers` SVG + `callouts.json`.
+- `apps/guide`: the app (Touch Dolphin.exe; setup steps, runs the bridges, tray while playing), native WinUI app on winui-svelte (npm). `bun run --cwd apps/guide dev` runs it from source with hot reload (don't restart it after edits); `build` writes `target/guide` (Node single-executable `Touch Dolphin.exe` + buildApp output + touch_dsu.exe + config + `assets/`), zipped by the release workflow. `src/steps/` one file per step, `src/components/`, `src/lib/{app,bridges,dolphin,system}`. Animations are CSS (`@keyframes`, `transition`) with a `prefers-reduced-motion` fallback. `main.ts` must not use top-level await (the single-exe stub `require()`s it). Controller diagrams: `python -I apps/guide/tools/draw_controllers.py` (Pillow) traces the product photos in `tools/photos/` (gitignored: Meta's and Nintendo's, not ours to redistribute) into `assets/controllers` SVG + `callouts.json`.
 - `scripts/play.ps1`: SteamVR + bridges + Dolphin Wii Menu with the disc inserted (paths in gitignored `.play.json`).
 - `controller_buttons` (tools): live SteamVR button/stick/trigger state per controller; "no state" means SteamVR is withholding input (a headset menu has focus).
 - `config/`: Dolphin config for Wii Remote 1 and 2 (must be merged into Dolphin's config dir).
@@ -30,7 +30,7 @@ Bridge that lets Meta Quest Touch controllers act as Dolphin Wii Remotes. Read `
 
 ## Working on the bridge
 
-- Setup: rustup (stable) + `pnpm install` (lint only). Run: `scripts\start.ps1` (builds release, starts right → 26760 and left → 26761), or one bridge with `cargo run --release -p bridge` (`BRIDGE_PORT=26761 BRIDGE_HAND=left` for the left). Needs SteamVR up with the headset connected, or OpenVR init fails (`InitError_Driver_WirelessHmdNotConnected` = headset not streaming yet).
+- Setup: rustup (stable) + `bun install` (lint only). Run: `scripts\start.ps1` (builds release, starts right → 26760 and left → 26761), or one bridge with `cargo run --release -p bridge` (`BRIDGE_PORT=26761 BRIDGE_HAND=left` for the left). Needs SteamVR up with the headset connected, or OpenVR init fails (`InitError_Driver_WirelessHmdNotConnected` = headset not streaming yet).
 - Dolphin's DSU conventions are not the spec's; they come from its source (see how-it-works §2). If a button or axis is wrong, check there before guessing: the face buttons and D-pad are **analog** fields, the stick Y is 255 = up, accel is x = −right, y = −up, z = forward.
 - The pointer and the hand roll use **separate Dolphin paths** (IR group vs IMU group). Don't feed real yaw/pitch to the IMU group: it stacks on the aim and shifts the cursor by half a screen. Don't pass gentle accelerations either: they wobble its pitch.
 - The bridge's tunables are constants (top of each module in `crates/bridge/src`, e.g. `YAW_RANGE`, `PITCH_RANGE`, `SWING_GAIN`, `MAX_SWING_G`).
@@ -38,7 +38,7 @@ Bridge that lets Meta Quest Touch controllers act as Dolphin Wii Remotes. Read `
 
 ## Conventions
 
-- Lint = `pnpm lint` (`pnpm lint:fix` fixes): avi12-lint as in pade - clippy pedantic (no `as`, unwrap, indexing, magic numbers), rustfmt, cargo-deny, cargo-machete, ast-grep house rules. Never `#[allow]`; lint levels are generated into each `Cargo.toml` by `avi12-lint rust-config`, exemptions go in `avi12-rust.local.toml` with a reason.
+- Lint = `bun run lint` (`bun run lint:fix` fixes): avi12-lint as in pade - clippy pedantic (no `as`, unwrap, indexing, magic numbers), rustfmt, cargo-deny, cargo-machete, ast-grep house rules. Never `#[allow]`; lint levels are generated into each `Cargo.toml` by `avi12-lint rust-config`, exemptions go in `avi12-rust.local.toml` with a reason.
 - Strong types: newtypes/enums for indices, units and roles; reuse `geometry`, `numeric` and existing helpers instead of re-deriving.
 
 - `main` is the only long-lived branch.

@@ -117,7 +117,7 @@ crates/win32-sys    key state, beep, timer resolution, HTTPS through Windows' Wi
 crates/geometry     Vec3 / Mat3, shared by every crate
 crates/numeric      the one checked float-to-integer conversion, JavaScript-style number formatting
 crates/tools        diagnostics: dsu_probe, list_devices, controller_buttons, controller_tip_pose, calibrate_pointing_axis, telemetry_tail
-apps/guide          the app (winui-svelte): `pnpm --dir apps/guide dev` runs it with hot reload, `build` packages it;
+apps/guide          the app (winui-svelte): `bun run --cwd apps/guide dev` runs it with hot reload, `build` packages it;
                     tools/draw_controllers.py traces the controller diagrams from product photos into SVG
 scripts/            play.ps1 (everything in one step), start.ps1 / stop.ps1 (bridges; PID-based, never kills by name)
 config/             Dolphin config for Wii Remote 1 and 2
@@ -137,7 +137,7 @@ docs/how-it-works.md   the findings behind every design choice
 
 - `cargo run --release -p bridge` runs one bridge; `cargo test --workspace` runs the tests.
 - Lint as in pade. The rules live in plain Rust config (`[lints]` in each `Cargo.toml`, `clippy.toml`, `rustfmt.toml`, `deny.toml`), so cargo runs them directly: `cargo clippy --workspace --all-targets -- -D warnings`, `cargo fmt --all --check`, `cargo deny check`, `cargo machete`.
-- Node is used only for the lint tooling: `pnpm install` once, then `pnpm lint` / `pnpm lint:fix` run all of the above plus Markdown/JSON/YAML formatting, and `avi12-lint rust-config` regenerates the rule files from the shared `rust-config-avi12` preset. Exemptions live in `avi12-rust.local.toml`, each with a reason; never `#[allow]`.
+- Node is used only for the lint tooling: `bun install` once, then `bun run lint` / `bun run lint:fix` run all of the above plus Markdown/JSON/YAML formatting, and `avi12-lint rust-config` regenerates the rule files from the shared `rust-config-avi12` preset. Exemptions live in `avi12-rust.local.toml`, each with a reason; never `#[allow]`.
 - Releases: bump `version` in `Cargo.toml`, commit, then publish a GitHub release tagged `vX.Y.Z`. `.github/workflows/release.yml` tests, builds `touch_dsu.exe` with `TOUCH_DSU_RELEASE=1` (which turns the updater on) and attaches it.
 - No third-party crates: small dependencies (CRC-32, DLL loading, Win32 calls, JSON) are written in the repo.
 - See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
