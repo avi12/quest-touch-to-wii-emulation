@@ -2,3 +2,5 @@ packages:
   - apps/*
 allowBuilds:
   "@microsoft/dynwinrt": true
+minimumReleaseAgeExclude:
+  - winui-svelte@0.0.18
