@@ -54,7 +54,8 @@ fn update() -> io::Result<Option<ExitCode>> {
         println!("touch_dsu {current}: no release published yet");
         return Ok(None);
     };
-    if latest <= current {
+    let is_up_to_date = latest <= current;
+    if is_up_to_date {
         println!("touch_dsu {current}: up to date");
         return Ok(None);
     }

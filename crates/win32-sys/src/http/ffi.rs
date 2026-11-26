@@ -92,7 +92,8 @@ impl Drop for Handle {
 
 /// A `BOOL` result as `io::Result`, with the thread's last error on failure.
 pub(crate) fn check(result: i32) -> io::Result<()> {
-    if result == 0 {
+    let has_failed = result == 0;
+    if has_failed {
         return Err(io::Error::last_os_error());
     }
     Ok(())

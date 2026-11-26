@@ -74,7 +74,8 @@ pub fn get(url: &str, user_agent: &str, redirects: Redirects) -> io::Result<Resp
             FLAG_SECURE,
         )
     })?;
-    if redirects == Redirects::Manual {
+    let is_manual = redirects == Redirects::Manual;
+    if is_manual {
         disable_redirects(&request)?;
     }
     // SAFETY: `request` is open; no extra headers and no body.

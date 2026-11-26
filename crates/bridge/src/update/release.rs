@@ -21,7 +21,8 @@ pub(crate) fn latest() -> io::Result<Option<Version>> {
         USER_AGENT,
         Redirects::Manual,
     )?;
-    if response.status == NOT_FOUND {
+    let is_unreleased = response.status == NOT_FOUND;
+    if is_unreleased {
         return Ok(None);
     }
     let is_redirect = REDIRECT_STATUSES.contains(&response.status);

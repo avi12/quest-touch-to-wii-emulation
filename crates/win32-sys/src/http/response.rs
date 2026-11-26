@@ -69,7 +69,8 @@ fn location(request: &Handle) -> Option<String> {
         );
     }
     let chars = usize::try_from(length).ok()? / BYTES_PER_WIDE_CHAR;
-    if chars == 0 {
+    let is_empty = chars == 0;
+    if is_empty {
         return None;
     }
     let mut buffer = vec![0_u16; chars];
@@ -95,7 +96,8 @@ fn body(request: &Handle) -> io::Result<Vec<u8>> {
         let mut available = 0_u32;
         // SAFETY: writes one DWORD into `available`.
         check(unsafe { WinHttpQueryDataAvailable(request.raw(), &raw mut available) })?;
-        if available == 0 {
+        let is_complete = available == 0;
+        if is_complete {
             return Ok(body);
         }
         let start = body.len();
