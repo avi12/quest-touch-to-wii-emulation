@@ -35,7 +35,7 @@ path = "src/bin/calibrate_pointing_axis.rs"
 name = "telemetry_tail"
 path = "src/bin/telemetry_tail.rs"
 
-# avi12-lint:begin rust-config (generated from rust-config-avi12; edit avi12-rust.local.toml)
+# avi12-lint:begin rust-config (generated from lint-config rust-config; edit avi12-rust.local.toml)
 [lints.rust]
 # warnings-are-errors, no-suppression, naming-case, no-unused, no-dead-code
 unsafe_code = "forbid"

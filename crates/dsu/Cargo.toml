@@ -12,7 +12,7 @@ publish.workspace = true
 geometry = { path = "../geometry" }
 numeric = { path = "../numeric" }
 
-# avi12-lint:begin rust-config (generated from rust-config-avi12; edit avi12-rust.local.toml)
+# avi12-lint:begin rust-config (generated from lint-config rust-config; edit avi12-rust.local.toml)
 [lints]
 workspace = true
 # avi12-lint:end

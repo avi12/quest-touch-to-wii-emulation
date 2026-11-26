@@ -11,7 +11,7 @@ publish.workspace = true
 [dependencies]
 geometry = { path = "../geometry" }
 
-# avi12-lint:begin rust-config (generated from rust-config-avi12; edit avi12-rust.local.toml)
+# avi12-lint:begin rust-config (generated from lint-config rust-config; edit avi12-rust.local.toml)
 [lints.rust]
 # SteamVR's C API (openvr_api.dll function tables)
 unsafe_code = "allow"
