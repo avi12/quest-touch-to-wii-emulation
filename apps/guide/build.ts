@@ -25,7 +25,8 @@ await buildApp({
   root,
   entries: {
     main: path.join(root, "main.ts"),
-    window: path.join(root, "src", "window.ts")
+    window: path.join(root, "src", "window.ts"),
+    "exit-wait": path.join(root, "src", "lib", "system", "exit-wait.worker.ts")
   },
   outDirectory: output
 });

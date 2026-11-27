@@ -12,13 +12,15 @@ export const PROCESS = {
   dolphin: "Dolphin.exe"
 } as const;
 
-/** Whether a process with this image name is running. */
-export async function isRunning(imageName: string) {
+/** The PID of a process with this image name, or null when none runs. */
+export async function findProcess(imageName: string) {
   try {
-    const { stdout } = await run("tasklist", ["/FI", `IMAGENAME eq ${imageName}`, "/NH"], { windowsHide: true });
-    return stdout.toLowerCase().includes(imageName.toLowerCase());
+    const filter = ["/FI", `IMAGENAME eq ${imageName}`, "/NH", "/FO", "CSV"];
+    const { stdout } = await run("tasklist", filter, { windowsHide: true });
+    const row = /^"[^"]*","(\d+)"/m.exec(stdout);
+    return row ? Number(row[1]) : null;
   } catch {
-    return false;
+    return null;
   }
 }
 

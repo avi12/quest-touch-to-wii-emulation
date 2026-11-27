@@ -24,7 +24,12 @@
 
   let handle: WindowHandle | undefined = $state();
 
-  onMount(() => status.watch());
+  let stopWatching: (() => void) | undefined;
+
+  onMount(() => {
+    stopWatching = status.watch();
+    return stopWatching;
+  });
 
   /** The window's close button: keep playing in the tray while the bridges run. */
   function onclosing() {
@@ -37,6 +42,8 @@
   }
 
   function quit() {
+    // A thread still waiting for a program to exit would keep the app open.
+    stopWatching?.();
     bridges.stop();
     exitApplication();
   }
