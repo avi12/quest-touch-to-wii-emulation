@@ -2,6 +2,7 @@
   import { findUpdate, installUpdate } from "../lib/app/update.ts";
   import { describeError } from "../lib/system/errors.ts";
   import { onMount } from "svelte";
+  import { liveRegion } from "winui-svelte/accessibility";
   import { Button, InfoBar } from "winui-svelte/components";
 
   // Offers the newest release when this build is older. `onInstalled` quits the app.
@@ -35,13 +36,15 @@
 
 {#if update}
   <InfoBar
+    {@attach liveRegion()}
+    automationId="update-bar"
     isClosable={false}
     isOpen
     message={message || `Version ${update} is out. The app restarts on its own after updating.`}
     title="Update available"
   >
     {#snippet actionButton()}
-      <Button onclick={apply}>Update now</Button>
+      <Button automationId="update-now" onclick={apply}>Update now</Button>
     {/snippet}
   </InfoBar>
 {/if}

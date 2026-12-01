@@ -39,7 +39,7 @@
     ]}
   />
   {#snippet actions()}
-    <Button isEnabled={!status.isDolphinOpen} onclick={configure}>
+    <Button automationId="setup-dolphin" isEnabled={!status.isDolphinOpen} onclick={configure}>
       {status.isDolphinOpen ? "Close Dolphin to continue" : "Set up Dolphin"}
     </Button>
   {/snippet}

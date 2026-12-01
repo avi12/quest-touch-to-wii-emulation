@@ -33,7 +33,7 @@
 </script>
 
 <Canvas {height} width={callouts.width}>
-  <Image {height} source={drawing} width={callouts.width} />
+  <Image automationName="{hand} Touch controller beside a Wii Remote" {height} source={drawing} width={callouts.width} />
   {#each badges as badge (`${badge.number}-${badge.x}`)}
     <Border
       class="badge"

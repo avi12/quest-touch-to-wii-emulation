@@ -14,7 +14,7 @@
 </script>
 
 {#snippet start()}
-  <Button isEnabled={!status.steamVr.isBusy} onclick={() => status.startSteamVr()}>Start SteamVR</Button>
+  <Button automationId="start-steamvr" isEnabled={!status.steamVr.isBusy} onclick={() => status.startSteamVr()}>Start SteamVR</Button>
 {/snippet}
 
 <!-- The button is only offered while SteamVR is not running yet. -->

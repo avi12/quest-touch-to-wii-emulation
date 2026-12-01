@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Phase } from "../lib/system/lifecycle.svelte.ts";
   import type { Snippet } from "svelte";
+  import { liveRegion } from "winui-svelte/accessibility";
   import { Border, InfoBar, ProgressRing, StackPanel, TextBlock } from "winui-svelte/components";
   import { InfoBarSeverity } from "winui-svelte/enums";
 
@@ -24,15 +25,16 @@
   const isBusy = $derived(phase === Phase.starting || phase === Phase.stopping);
 </script>
 
-<Border class="card" style:animation-delay="{number * STAGGER_MS}ms">
+<Border class="card" automationId="step-{number}" automationName={title} style:animation-delay="{number * STAGGER_MS}ms">
   <StackPanel class="body">
     <StackPanel class="header">
       <TextBlock class="title">{number}. {title}</TextBlock>
-      <ProgressRing class="spinner" class:busy={isBusy} isActive={isBusy} />
+      <ProgressRing class="spinner" automationName={title} class:busy={isBusy} isActive={isBusy} />
     </StackPanel>
     {@render children()}
     {#key status}
       <InfoBar
+        {@attach liveRegion()}
         class="appear"
         isClosable={false}
         isOpen

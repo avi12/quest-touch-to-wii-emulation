@@ -101,9 +101,9 @@
       Channel. First time only: Dolphin → Tools → Perform Online System Update.
     </TextBlock>
     {#snippet actions()}
-      <Button onclick={() => pick("dolphin")}>Find Dolphin.exe</Button>
-      <Button onclick={() => pick("disc")}>Choose a game</Button>
-      <Button isEnabled={canLaunch} onclick={() => status.openWiiMenu(paths)}>Open the Wii Menu</Button>
+      <Button automationId="find-dolphin" onclick={() => pick("dolphin")}>Find Dolphin.exe</Button>
+      <Button automationId="choose-game" onclick={() => pick("disc")}>Choose a game</Button>
+      <Button automationId="open-wii-menu" isEnabled={canLaunch} onclick={() => status.openWiiMenu(paths)}>Open the Wii Menu</Button>
     {/snippet}
   </Step>
 </StackPanel>

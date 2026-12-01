@@ -24,8 +24,8 @@
     <TextBlock class="log">{line}</TextBlock>
   {/each}
   {#snippet actions()}
-    <Button isEnabled={status.hasBridge && !bridges.isAlive} onclick={() => bridges.start()}>Start</Button>
-    <Button isEnabled={bridges.lifecycle.isRunning} onclick={() => bridges.stop()}>Stop</Button>
+    <Button automationId="bridges-start" isEnabled={status.hasBridge && !bridges.isAlive} onclick={() => bridges.start()}>Start</Button>
+    <Button automationId="bridges-stop" isEnabled={bridges.lifecycle.isRunning} onclick={() => bridges.stop()}>Stop</Button>
   {/snippet}
 </Step>
 
