@@ -2,16 +2,10 @@
   import { bridges } from "./lib/bridges/bridges.svelte.ts";
   import { status } from "./lib/status.svelte.ts";
   import { iconFile } from "./lib/system/home.ts";
-  import Bridges from "./steps/Bridges.svelte";
-  import Controls from "./steps/Controls.svelte";
-  import DolphinSetup from "./steps/DolphinSetup.svelte";
-  import Headset from "./steps/Headset.svelte";
-  import Play from "./steps/Play.svelte";
-  import Troubleshooting from "./steps/Troubleshooting.svelte";
-  import UpdateBar from "./steps/UpdateBar.svelte";
+  import Page from "./Page.svelte";
   import { onMount } from "svelte";
   import type { WindowHandle } from "winui-svelte/components";
-  import { Button, ScrollViewer, StackPanel, TextBlock, Window } from "winui-svelte/components";
+  import { Window } from "winui-svelte/components";
   import { hideToTray, restoreFromTray, toggleInTray, TrayIcon } from "winui-svelte/tray";
   import { exitApplication } from "winui-svelte/window";
 
@@ -62,20 +56,7 @@
   width={WINDOW_WIDTH}
   bind:handle
 >
-  <ScrollViewer>
-    <StackPanel class="page">
-      <TextBlock class="heading">Play Wii games with Quest Touch controllers</TextBlock>
-      <UpdateBar onInstalled={quit} />
-      <Headset />
-      <DolphinSetup />
-      <Bridges />
-      <Play {handle} />
-      <Controls />
-      <Troubleshooting />
-      <TextBlock class="lead">Closing the window keeps the bridges running in the tray.</TextBlock>
-      <Button onclick={quit}>Quit (stops the bridges)</Button>
-    </StackPanel>
-  </ScrollViewer>
+  <Page {handle} {quit} />
 </Window>
 <TrayIcon
   guid={TRAY_GUID}
@@ -85,18 +66,3 @@
   tooltip={`Touch → Dolphin: bridges ${bridges.lifecycle.phase}`}
 />
 
-<style>
-  .page {
-    gap: 16px;
-    padding: 24px;
-  }
-
-  .heading {
-    font-size: 24px;
-    font-weight: 600;
-  }
-
-  .lead {
-    opacity: 0.8;
-  }
-</style>

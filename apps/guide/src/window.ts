@@ -33,7 +33,7 @@ async function loadFromSource(port: MessagePort): Promise<Modules> {
   await runner.import("winui-svelte/components");
   const { mountControl }: typeof import("winui-svelte") = await runner.import("winui-svelte");
   const { runWindow }: typeof import("winui-svelte/window") = await runner.import("winui-svelte/window");
-  const { default: app }: { default: Component } = await runner.import("/src/App.svelte");
+  const { default: app }: { default: Component } = await runner.import(process.env["GUIDE_AUDIT"] ? "/src/audit/AuditApp.svelte" : "/src/App.svelte");
   return { mountControl, runWindow, app };
 }
 

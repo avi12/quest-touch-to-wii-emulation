@@ -7,7 +7,8 @@
   "type": "module",
   "scripts": {
     "dev": "node main.ts",
-    "build": "node build.ts"
+    "build": "node build.ts",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
     "svelte": "5.57.3",
