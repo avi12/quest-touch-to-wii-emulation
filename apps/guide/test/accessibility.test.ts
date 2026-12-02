@@ -1,7 +1,8 @@
+import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { test } from "node:test";
-import assert from "node:assert/strict";
+
 import { z } from "zod";
 
 // Runs the real guide window off screen (GUIDE_AUDIT swaps in src/audit/AuditApp.svelte), has it
