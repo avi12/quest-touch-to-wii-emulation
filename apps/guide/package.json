@@ -13,7 +13,7 @@
   "dependencies": {
     "svelte": "5.57.3",
     "vite": "^8.3.4",
-    "winui-svelte": "0.0.18",
+    "winui-svelte": "0.0.19",
     "zod": "4.6.7"
   },
   "engines": {
